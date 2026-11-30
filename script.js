@@ -117,7 +117,7 @@ async function orderNow() {
 
     try {
         const response = await fetch(
-            "SERVER_MANZILINGIZ/api/order",
+            "https://mabile-shoping.onrender.com/api/order"
             {
                 method: "POST",
                 headers: {
