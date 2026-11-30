@@ -103,32 +103,52 @@ function closeCart() {
     document.getElementById("cart-section").hidden = true;
 }
 
-function orderNow() {
+
+async function orderNow() {
     if (cart.length === 0) {
         alert("Savatchangiz bo‘sh!");
         return;
     }
 
-    const order = {
-        type: "new_order",
-        products: cart.map(item => ({
-            name: item.name,
-            quantity: item.quantity,
-            price: item.price
-        })),
-        total: cart.reduce(
-            (sum, item) => sum + item.price * item.quantity, 0
-        )
-    };
+    if (!tg.initData) {
+        alert("Telegram Mini App ichida oching!");
+        return;
+    }
 
-    if (tg.initData && tg.initData.length > 0) {
-        tg.sendData(JSON.stringify(order));
-        alert("Buyurtma yuborildi!");
+    try {
+        const response = await fetch(
+            "SERVER_MANZILINGIZ/api/order",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    initData: tg.initData,
+                    products: cart.map(item => ({
+                        name: item.name,
+                        quantity: item.quantity,
+                        price: item.price
+                    }))
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Xatolik");
+        }
+
+        alert("Buyurtma Telegram adminiga yuborildi!");
+
         cart = [];
         updateCart();
         closeCart();
-    } else {
-        alert("Buyurtma yuborish uchun Telegram Mini App ichida oching.");
+
+    } catch (error) {
+        console.error(error);
+        alert("Buyurtma yuborilmadi: " + error.message);
     }
 }
 
