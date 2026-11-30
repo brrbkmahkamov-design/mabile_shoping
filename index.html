@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOBILE SHOP</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">📱 MOBILE SHOP</div>
+        <div class="cart" onclick="showCart()">
+            🛒 Savatcha <span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Telefonlar dunyosiga xush kelibsiz!</h1>
+            <p>O‘zingizga yoqqan telefonni tanlang.</p>
+        </section>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="search"
+                placeholder="Telefon qidirish..."
+                oninput="searchProducts()"
+            >
+        </div>
+
+        <h2 class="section-title">📱 Telefonlar katalogi</h2>
+
+        <section id="products" class="products"></section>
+
+        <section id="cart-section" class="cart-section" hidden>
+            <h2>Savatchangiz</h2>
+            <div id="cart-items"></div>
+            <h3 id="total">Jami: 0 so‘m</h3>
+            <button onclick="orderNow()">Buyurtma berish</button>
+            <button onclick="closeCart()">Yopish</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 MOBILE SHOP</p>
+        <p>Sifatli telefonlar — qulay narxlarda!</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
